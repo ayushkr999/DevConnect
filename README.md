@@ -13,78 +13,86 @@ https://dev-connect-phi-kohl.vercel.app
 
 ---
 
-# ✨ Features
+## ✨ Features
 
 ### 🏠 Landing Page
-- Clean and responsive landing page
-- Easy navigation to Login and Signup
-- Highlights the core features of DevConnect
-- Modern developer-focused UI
+- Clean and responsive landing page.
+- Easy navigation to Login and Signup.
+- Highlights the core features of DevConnect.
+- Modern developer-focused UI.
 
 ### 🔐 Authentication
-- User signup and login
-- JWT-based authentication
-- JWT stored securely using **httpOnly cookies**
-- Logout functionality
-- Protected routes using authentication middleware
-- Password hashing using **bcrypt**
+- User signup and login.
+- JWT-based authentication.
+- JWT stored securely using **httpOnly cookies**.
+- Logout functionality.
+- Protected routes using authentication middleware.
+- Password hashing using **bcrypt**.
 
 ### 👤 Developer Profiles
-- Create and manage developer profiles
-- Add profile photo, bio, skills, age and gender
-- Edit profile information
-- Live profile preview while editing
-- Responsive profile interface
+- Create and manage developer profiles.
+- Add profile photo, bio, skills, age and gender.
+- Edit profile information.
+- Live profile preview while editing.
+- Responsive profile interface.
 
 ### 🔍 Developer Discovery
-- Discover developers through a personalized feed
-- Explore developer profiles and skills
-- Send connection requests
-- Ignore developers
-- Pagination for developer feed
-- Prevent duplicate and self connection requests
+- Discover developers through a personalized feed.
+- Explore developer profiles and skills.
+- Send connection requests.
+- Ignore developers.
+- Pagination for developer feed.
+- Prevent duplicate and self connection requests.
 
 ### 📨 Connection Requests
-- View received connection requests
-- Inspect developer profiles
-- Accept or reject connection requests
-- Manage networking relationships
+- View received connection requests.
+- Inspect developer profiles.
+- Accept or reject connection requests.
+- Manage networking relationships.
 
 ### 🤝 Connections
-- View accepted developer connections
-- Access connected developers
-- Start conversations with connections
+- View accepted developer connections.
+- Access connected developers.
+- Start conversations with connections.
 
 ### 💬 Real-Time Chat
-- Real-time messaging using **Socket.IO**
-- Private chat rooms between connected users
-- Persistent chat messages stored in MongoDB
-- SHA-256 based room generation
-- Real-time communication between frontend and backend
+- Real-time messaging using **Socket.IO**.
+- Private chat rooms between connected users.
+- Persistent chat messages stored in MongoDB.
+- SHA-256-based room generation.
+- Real-time communication between frontend and backend.
 
 ### 🎨 Modern UI
-- Responsive design
-- Dark-themed interface
-- Tailwind CSS
-- Toast notifications
-- Loading states
-- Reusable React components
-- Smooth and user-friendly navigation
+- Responsive design.
+- Dark-themed interface.
+- Tailwind CSS.
+- Toast notifications.
+- Loading states.
+- Reusable React components.
+- Smooth and user-friendly navigation.
 
 ### ⚡ State Management
-- Redux Toolkit for global application state
+- Redux Toolkit for global application state.
 - Separate slices for:
   - User
   - Feed
   - Connections
   - Requests
 
+### 🐳 Docker & Containerization
+- Containerized frontend and backend using Docker.
+- Docker Compose for multi-container orchestration.
+- Separate containers for frontend, backend, and MongoDB.
+- Configured communication between application services.
+- MongoDB data persistence using Docker volumes.
+- Port mapping for accessing services locally.
+- Simplified application setup using a single command.
+
 ---
 
-# 🛠 Tech Stack
+## 🛠 Tech Stack
 
-## Frontend
-
+### Frontend
 - React.js
 - Vite
 - Redux Toolkit
@@ -94,8 +102,7 @@ https://dev-connect-phi-kohl.vercel.app
 - Socket.IO Client
 - JavaScript
 
-## Backend
-
+### Backend
 - Node.js
 - Express.js
 - MongoDB
@@ -106,8 +113,9 @@ https://dev-connect-phi-kohl.vercel.app
 - cookie-parser
 - CORS
 
-## Development Tools
-
+### DevOps & Development Tools
+- Docker
+- Docker Compose
 - Git
 - GitHub
 - VS Code
@@ -115,45 +123,129 @@ https://dev-connect-phi-kohl.vercel.app
 
 ---
 
-# 🏗️ Architecture
+## 🏗️ Architecture
 
 ```text
-                    ┌─────────────────────┐
-                    │     React Client    │
-                    │  React + Redux      │
-                    │  Tailwind CSS       │
-                    └──────────┬──────────┘
-                               │
-                         REST API / Axios
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │   Express Server    │
-                    │   Node.js Backend   │
-                    │   JWT Middleware    │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │      MongoDB        │
-                    │ Users / Requests    │
-                    │ Chats / Connections │
-                    └─────────────────────┘
+                  ┌─────────────────────┐
+                  │    React Client     │
+                  │   React + Redux     │
+                  │    Tailwind CSS     │
+                  └──────────┬──────────┘
+                             │
+                       REST API / Axios
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │   Express Server    │
+                  │   Node.js Backend   │
+                  │   JWT Middleware    │
+                  └──────────┬──────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │      MongoDB        │
+                  │ Users / Requests    │
+                  │ Chats / Connections │
+                  └─────────────────────┘
 
-
-              Real-Time Communication
+             Real-Time Communication
 
       React Client  ◄──── Socket.IO ────► Node Server
                             │
                             ▼
                          MongoDB
+
+
+              Docker Compose Environment
+
+        ┌────────────────────────────────────┐
+        │             Docker                 │
+        │                                    │
+        │  ┌───────────┐  ┌──────────────┐   │
+        │  │ Frontend  │  │   Backend    │   │
+        │  │  React    │  │ Node/Express │   │
+        │  └───────────┘  └──────┬───────┘   │
+        │                       │            │
+        │                       ▼            │
+        │                ┌──────────────┐     │
+        │                │   MongoDB    │     │
+        │                │   Database   │     │
+        │                └──────────────┘     │
+        │                                    │
+        └────────────────────────────────────┘
+                     Docker Compose
 ```
 
 ---
 
-# 📡 API Endpoints
+## 🐳 Docker Setup
 
-## Authentication
+DevConnect uses Docker Compose to run the frontend, backend, and MongoDB as separate services.
+
+### Prerequisites
+
+- Docker Desktop
+- Git
+
+No separate Node.js or MongoDB installation is required when running the application through Docker.
+
+### Run Locally Using Docker
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/ayushkr999/DevConnect.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd DevConnect
+```
+
+**3. Build and start all services**
+
+```bash
+docker compose up --build -d
+```
+
+**4. Check running containers**
+
+```bash
+docker compose ps
+```
+
+**5. View container logs**
+
+```bash
+docker compose logs -f
+```
+
+**6. Stop all containers**
+
+```bash
+docker compose down
+```
+
+### Useful Docker Commands
+
+| Command | Description |
+|---|---|
+| `docker compose up -d` | Start services |
+| `docker compose up --build -d` | Rebuild and start services |
+| `docker compose ps` | View running containers |
+| `docker compose logs -f` | View service logs |
+| `docker compose restart` | Restart services |
+| `docker compose down` | Stop and remove containers |
+| `docker compose down -v` | Stop containers and remove volumes |
+
+**Note:** `docker compose down -v` removes the associated database volume and its persisted data. Use it carefully.
+
+---
+
+## 📡 API Endpoints
+
+### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -161,21 +253,21 @@ https://dev-connect-phi-kohl.vercel.app
 | POST | `/api/auth/login` | Login user |
 | POST | `/api/auth/logout` | Logout user |
 
-## Profile
+### Profile
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/profile/view` | Get logged-in user's profile |
 | PATCH | `/api/profile/edit` | Update profile |
 
-## Requests
+### Requests
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/request/send/:status/:toUserId` | Send/ignore request |
 | POST | `/api/request/review/:status/:requestId` | Accept/reject request |
 
-## Network
+### Network
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -183,7 +275,7 @@ https://dev-connect-phi-kohl.vercel.app
 | GET | `/api/user/requests/received` | Get received requests |
 | GET | `/api/user/connections` | Get accepted connections |
 
-## Chat
+### Chat
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -191,26 +283,27 @@ https://dev-connect-phi-kohl.vercel.app
 
 ---
 
-# 🔐 Security
+## 🔐 Security
 
-- JWT authentication
-- JWT stored in **httpOnly cookies**
-- Password hashing with **bcrypt**
-- Authentication middleware for protected routes
-- CORS configuration
-- Prevention of self connection requests
-- Prevention of duplicate connection requests
-- Private Socket.IO chat rooms
-- SHA-256 based room identification
+- JWT authentication.
+- JWT stored in **httpOnly cookies**.
+- Password hashing with **bcrypt**.
+- Authentication middleware for protected routes.
+- CORS configuration.
+- Prevention of self connection requests.
+- Prevention of duplicate connection requests.
+- Private Socket.IO chat rooms.
+- SHA-256-based room identification.
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```text
 DevConnect/
 │
 ├── backend/
+│   ├── Dockerfile
 │   ├── index.js
 │   ├── .env
 │   ├── package.json
@@ -241,41 +334,44 @@ DevConnect/
 │           ├── network.routes.js
 │           └── chat.route.js
 │
-└── frontend/
-    ├── index.html
-    ├── vite.config.js
-    ├── package.json
-    │
-    └── src/
-        ├── App.jsx
-        ├── main.jsx
-        │
-        ├── Components/
-        │   ├── Auth.jsx
-        │   ├── Body.jsx
-        │   ├── Navbar.jsx
-        │   ├── Footer.jsx
-        │   ├── Feed.jsx
-        │   ├── UserCard.jsx
-        │   ├── EditProfile.jsx
-        │   ├── Profile.jsx
-        │   ├── Connection.jsx
-        │   ├── Request.jsx
-        │   └── Chat.jsx
-        │
-        └── utils/
-            ├── appStore.js
-            ├── userSlice.js
-            ├── feedSlice.js
-            ├── connectionSlice.js
-            ├── requestSlice.js
-            ├── socket.js
-            └── constant.js
+├── frontend/
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── package.json
+│   │
+│   └── src/
+│       ├── App.jsx
+│       ├── main.jsx
+│       │
+│       ├── Components/
+│       │   ├── Auth.jsx
+│       │   ├── Body.jsx
+│       │   ├── Navbar.jsx
+│       │   ├── Footer.jsx
+│       │   ├── Feed.jsx
+│       │   ├── UserCard.jsx
+│       │   ├── EditProfile.jsx
+│       │   ├── Profile.jsx
+│       │   ├── Connection.jsx
+│       │   ├── Request.jsx
+│       │   └── Chat.jsx
+│       │
+│       └── utils/
+│           ├── appStore.js
+│           ├── userSlice.js
+│           ├── feedSlice.js
+│           ├── connectionSlice.js
+│           ├── requestSlice.js
+│           ├── socket.js
+│           └── constant.js
+│
+└── docker-compose.yml
 ```
 
 ---
 
-# 🔄 Application Flow
+## 🔄 Application Flow
 
 ```text
 User
@@ -288,7 +384,7 @@ Landing Page
  └── Login ───► JWT Authentication
                     │
                     ▼
-                  Feed
+                   Feed
                     │
           ┌─────────┼─────────┐
           ▼         ▼         ▼
@@ -306,7 +402,7 @@ Landing Page
 
 ---
 
-# 💡 Key Technical Highlights
+## 💡 Key Technical Highlights
 
 ### 🔑 Authentication
 Implemented secure authentication using JWT, httpOnly cookies, bcrypt password hashing, and protected backend routes.
@@ -326,37 +422,43 @@ Implemented pagination in the developer discovery feed to efficiently handle lar
 ### 🔒 Request Validation
 Implemented checks to prevent users from sending duplicate or self connection requests.
 
----
-
-# 🚀 Future Improvements
-
-- 🔔 Real-time connection/message notifications
-- 🟢 Online/offline user status
-- ✍️ Typing indicators
-- 📎 File and image sharing in chat
-- 🔎 Advanced developer search and filtering
-- 👥 Developer groups
-- 🎥 Video calling
-- 📱 Progressive Web App support
+### 🐳 Containerization & DevOps
+Containerized the MERN stack application using Docker and Docker Compose, configuring separate frontend, backend, and MongoDB services with inter-container communication and persistent database volumes.
 
 ---
 
-# 📌 Project Summary
+## 🚀 Future Improvements
 
-**DevConnect** is a full-stack developer networking and communication platform built with the **MERN stack and Socket.IO**.
+- 🔔 Real-time connection/message notifications.
+- 🟢 Online/offline user status.
+- ✍️ Typing indicators.
+- 📎 File and image sharing in chat.
+- 🔎 Advanced developer search and filtering.
+- 👥 Developer groups.
+- 🎥 Video calling.
+- 📱 Progressive Web App support.
+
+---
+
+## 📌 Project Summary
+
+**DevConnect** is a full-stack developer networking and communication platform built with the **MERN stack, Socket.IO, Docker, and Docker Compose**.
 
 The project demonstrates practical implementation of:
 
-- Full-stack web development
-- REST API development
-- JWT authentication
-- Secure password handling
-- MongoDB data modeling
-- Redux state management
-- Real-time communication
-- Socket.IO private rooms
-- Pagination
-- Responsive UI development
-- Protected backend routes
+- Full-stack web development.
+- REST API development.
+- JWT authentication.
+- Secure password handling.
+- MongoDB data modeling.
+- Redux state management.
+- Real-time communication.
+- Socket.IO private rooms.
+- Pagination.
+- Responsive UI development.
+- Protected backend routes.
+- Docker containerization.
+- Multi-container orchestration using Docker Compose.
+- Persistent database storage using Docker volumes.
 
-DevConnect combines **professional networking and real-time communication** into a single developer-focused platform.
+DevConnect combines **professional networking and real-time communication** into a single developer-focused platform while demonstrating practical containerization and full-stack application development.
